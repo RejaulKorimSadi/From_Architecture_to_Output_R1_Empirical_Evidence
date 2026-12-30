@@ -28,9 +28,9 @@
 
 ## 📖 Abstract
 
-Large language models hallucinate—producing flu ent, confident, factually wrong outputs—with a consistency that persists across generations and scales. Existing taxonomies clas sify hallucination by output type, distinguishing intrinsic from extrinsic failures and faithfulness from factuality divergence. These frameworks are descriptively rigorous but do not identify which internal mechanism produced a given instance. This paper analyses hallucination as a structural consequence of three architectural decisions that together form a compound failure sys tem. Self-attention’s co-occurrence learning substitutes statistical proximity for semantic meaning and produces entity confusion, fact misattribution, and semantic drift. The maximum likelihood estimation training objective optimises next-token probability without factual constraint, rewarding statistically plausible out puts regardless of their truth value. Autoregressive decoding’s permanent left-to-right commitment under exposure bias ensures that a single wrong token cascades forward through the entire output sequence without revision. Dataset pathologies—long-tail deficiencies, training bias, and synthetic pollution—amplify these vulnerabilities but do not independently cause them. We make three contributions. First, we map each mechanism to a specific output category in the Alansari and Luqman taxonomy, locating intrinsic hallucination in self-attention, extrinsic hallucination in MLE, and logical inconsistency in autoregressive decoding. Second, we show that each commonly cited dataset pathology exploits one of these mechanisms rather than originating halluci nation independently. Third, we identify the diagnostic limitation of output-type-only classification and contrast it with inference layer mitigation approaches.
+Large language models hallucinate—producing fluent, confident, factually wrong outputs—with a consistency that persists across generations and scales. Existing taxonomies classify hallucination by output type, distinguishing intrinsic from extrinsic failures and faithfulness from factuality divergence. These frameworks are descriptively rigorous but do not identify which internal mechanism produced a given instance. This paper analyses hallucination as a structural consequence of three architectural decisions that together form a compound failure system. Self-attention’s co-occurrence learning substitutes statistical proximity for semantic meaning and produces entity confusion, fact misattribution, and semantic drift. The maximum likelihood estimation training objective optimises next-token probability without factual constraint, rewarding statistically plausible outputs regardless of their truth value. Autoregressive decoding’s permanent left-to-right commitment under exposure bias ensures that a single wrong token cascades forward through the entire output sequence without revision. Dataset pathologies—long-tail deficiencies, training bias, and synthetic pollution—amplify these vulnerabilities but do not independently cause them. We make three contributions. First, we map each mechanism to a specific output category in the Alansari and Luqman taxonomy, locating intrinsic hallucination in self-attention, extrinsic hallucination in MLE, and logical inconsistency in autoregressive decoding. Second, we show that each commonly cited dataset pathology exploits one of these mechanisms rather than originating hallucination independently. Third, we identify the diagnostic limitation of output-type-only classification and contrast it with inference-layer mitigation approaches.
 
-Keywords: Large Language Models, Hallucination, Transformer Architecture, Self-Attention, Maximum Likelihood Estimation, Autoregressive Decoding, Mechanistic Analysis, AI Safety, Self-Attention, FROM ARCHITECTURE TO OUTPUT, FROMARCHITECTURETOOUTPUT, STRUCTURAL ORIGINS, MD REJAUL KORIM SADI, SADI, Sadi et al, REJAUL KORIM, MD REJAUL KORIM, KORIM SADI, LLM, ML, NLP, NATURAL LANGUAGE PROCESSING, GENERATIVE MODEL, DATA SCIENCE, CHATGPT, ARTIFICIAL INTELLIGENCE, RESEARCHGATE, IEEE, SSRN ELSEVIER
+Keywords: large language models, hallucination, transformer architecture, self-attention, maximum likelihood estimation, autoregressive decoding, mechanistic analysis, AI safety
 
 This paper analyses hallucination as a **structural consequence of three architectural decisions** that together form a compound failure system:
 
@@ -122,29 +122,23 @@ Continuation:   "...is home to the world's largest concentration of German Jews.
 ## 📁 Repository Structure
 
 ```
-📦 r1-hallucination-architecture/
-├── 📄 main.tex                          # Full LaTeX manuscript
-├── 📄 bibliography.bib                  # BibTeX references
-├── 📂 figures/                          # All 11 paper figures
-│   ├── fig1_causal_chain.pdf
-│   ├── fig2_compound_failure.pdf
-│   ├── fig3_self_attention.pdf
-│   ├── fig4_autoregressive.pdf
-│   ├── fig5_mle_chart.pdf
-│   ├── fig6_inverse_scaling.pdf
-│   ├── fig7_taxonomy.pdf
+From_Architecture_to_Output_R1_Empirical_Evidence/
+├── Self-attention/
+│   ├── Self-attention.ipynb
+│   ├── mechanism1_outputs.csv
 │   ├── fig_mechanism1_attention_heatmap.pdf
-│   ├── fig_mechanism1_positional_bias.pdf
-│   ├── fig_mechanism2_mle_bias.pdf
+│   └── fig_mechanism1_positional_bias.pdf
+├── MLE/
+│   ├── MLE Objective.ipynb
+│   ├── mechanism2_outputs.csv
+│   └── fig_mechanism2_mle_bias.pdf
+├── Autoregressive Decoding/
+│   ├── Autoregressive_Decoding_Cascade.ipynb
+│   ├── mechanism3_outputs.csv
 │   └── fig_mechanism3_cascade.pdf
-├── 📂 empirical/                        # Reproducibility materials
-│   ├── Self_Attention_Diffusion.ipynb   # Milestone 1 notebook
-│   ├── MLE_Objective_Validation.ipynb   # Milestone 2 notebook
-│   ├── Autoregressive_Decoding_Cascade.ipynb # Milestone 3 notebook
-│   ├── mechanism1_outputs.csv           # M1 results (15 queries)
-│   ├── mechanism2_outputs.csv           # M2 results (5 pairs)
-│   └── mechanism3_outputs.csv           # M3 results (5 pairs)
-└── 📄 README.md
+├── CITATION.cff
+├── LICENSE
+└── README.md
 ```
 
 ---
@@ -155,8 +149,8 @@ Continuation:   "...is home to the world's largest concentration of German Jews.
 
 ```bash
 # Clone the repository
-git clone https://github.com/<your-username>/r1-hallucination-architecture.git
-cd r1-hallucination-architecture
+git clone https://github.com/RejaulKorimSadi/From_Architecture_to_Output_R1_Empirical_Evidence.git
+cd From_Architecture_to_Output_R1_Empirical_Evidence
 
 # Create virtual environment
 python -m venv venv
@@ -170,7 +164,6 @@ pip install torch transformers bertviz matplotlib numpy pandas jupyter seaborn
 ### Run the Three Milestones
 
 ```bash
-cd empirical
 jupyter notebook
 ```
 
@@ -178,9 +171,9 @@ Then execute the notebooks in order:
 
 | # | Notebook | Validates |
 |:-:|:---|:---|
-| 1 | `Self_Attention_Diffusion.ipynb` | Co-occurrence misfires + positional bias |
-| 2 | `MLE_Objective_Validation.ipynb` | Fluency-over-factuality |
-| 3 | `Autoregressive_Decoding_Cascade.ipynb` | Single-token cascade under exposure bias |
+| 1 | `Self-attention/Self-attention.ipynb` | Co-occurrence misfires + positional bias |
+| 2 | `MLE/MLE Objective.ipynb` | Fluency-over-factuality |
+| 3 | `Autoregressive Decoding/Autoregressive_Decoding_Cascade.ipynb` | Single-token cascade under exposure bias |
 
 Each notebook writes its results to a CSV and generates the corresponding figure used in Section VI of the paper.
 
@@ -261,7 +254,7 @@ This paper engages with foundational work across the LLM hallucination literatur
 - **Huang et al. (2023)** — Hallucination Taxonomy
 - **Elhage et al. (2021)** — Transformer Circuits
 
-Full bibliography in [`bibliography.bib`](bibliography.bib).
+The full bibliography is in the [paper](https://arxiv.org/abs/2606.07537).
 
 ---
 

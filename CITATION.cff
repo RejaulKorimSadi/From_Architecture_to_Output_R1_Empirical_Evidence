@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use these notebooks or outputs, please cite the paper."
+title: "From Architecture to Output: Testing the Structural Origins of Hallucination and the Amplifying Role of Data"
+authors:
+  - family-names: Sadi
+    given-names: Md. Rejaul Korim
+    orcid: "https://orcid.org/0009-0004-1116-2985"
+  - family-names: Tasin
+    given-names: Toufiqur Rahman
+  - family-names: Naeem
+    given-names: Golam Mostofa
+identifiers:
+  - type: other
+    value: "arXiv:2606.07537"
+    description: "arXiv preprint"
+url: "https://arxiv.org/abs/2606.07537"
+repository-code: "https://github.com/RejaulKorimSadi/From_Architecture_to_Output_R1_Empirical_Evidence"
+license: MIT
