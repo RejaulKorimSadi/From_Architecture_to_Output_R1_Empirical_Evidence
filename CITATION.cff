@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use these notebooks or outputs, please cite the paper."
+message: "If you use this data, code or the outputs, please cite the paper."
 title: "From Architecture to Output: Testing the Structural Origins of Hallucination and the Amplifying Role of Data"
 authors:
   - family-names: Sadi
