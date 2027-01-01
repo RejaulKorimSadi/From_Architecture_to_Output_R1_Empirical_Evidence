@@ -8,6 +8,8 @@ Paper: [arXiv:2606.07537](https://arxiv.org/abs/2606.07537)
 
 This repository holds the data and code for the paper. It tests whether a hallucination can be traced to one part of a language model, using only the text that goes in and comes out.
 
+Datasets: Study 1 on [Hugging Face](https://huggingface.co/datasets/rejaulkorimsadi/attention-ablation-test) and [Kaggle](https://www.kaggle.com/datasets/mdrejaulkorimsadi/attention-ablation-test); Study 2 on [Hugging Face](https://huggingface.co/datasets/rejaulkorimsadi/commitment-test-llm-hallucination) and [Kaggle](https://www.kaggle.com/datasets/mdrejaulkorimsadi/commitment-test-llm-hallucination).
+
 ## Main results
 
 | Study | Test | Result |
